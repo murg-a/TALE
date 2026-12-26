@@ -73,7 +73,7 @@ endif()
 set(CPACK_INSTALL_CMAKE_PROJECTS "${CMAKE_BINARY_DIR};TALE;app;/")
 set(CPACK_PACKAGE_NAME tale-amp)
 set(CPACK_PACKAGE_VENDOR "TALE")
-set(CPACK_PACKAGE_CONTACT "TALE <https://github.com/murg-a/guitamp>")
+set(CPACK_PACKAGE_CONTACT "TALE <https://github.com/murg-a/TALE>")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Guitar amp simulator: Tone, Amp & Loudspeaker Emulator")
 set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
 if(NOT APPLE) # toglierebbe la firma
@@ -81,7 +81,7 @@ if(NOT APPLE) # toglierebbe la firma
 endif()
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
 set(CPACK_DEBIAN_PACKAGE_SECTION sound)
-set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/murg-a/guitamp")
+set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/murg-a/TALE")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 # Queste si caricano mentre il programma gira, quindi shlibdeps non le vede.
 set(CPACK_DEBIAN_PACKAGE_DEPENDS "libwebkit2gtk-4.1-0, libgtk-3-0t64 | libgtk-3-0, pipewire-jack, libx11-6, libxext6, libxcursor1, libxinerama1, libxrandr2, libxrender1, libxi6")
