@@ -37,8 +37,7 @@ juce_add_gui_app(tale
   PRODUCT_NAME "TALE"
   COMPANY_NAME "TALE"
   BUNDLE_ID "io.github.murg-a.tale"
-  ICON_BIG icon.png # da native/icon.svg
-  ICON_SMALL icon-small.png # da icon.svg, con meno anelli
+  ICON_BIG icon.png # da icon.svg
   NEEDS_WEB_BROWSER TRUE
   NEEDS_WEBVIEW2 TRUE
   MICROPHONE_PERMISSION_ENABLED TRUE
@@ -59,7 +58,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   include(GNUInstallDirs)
   install(PROGRAMS $<TARGET_FILE:tale> DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME tale-amp COMPONENT app)
   install(FILES linux/tale-amp.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT app)
-  install(FILES icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME tale-amp.svg COMPONENT app)
+  install(FILES ${REPO}/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME tale-amp.svg COMPONENT app)
   install(FILES copyright DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/tale-amp COMPONENT app)
 else()
   install(TARGETS tale BUNDLE DESTINATION . COMPONENT app RUNTIME DESTINATION . COMPONENT app)
