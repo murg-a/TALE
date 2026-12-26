@@ -37,8 +37,7 @@ juce_add_gui_app(tale
   PRODUCT_NAME "TALE"
   COMPANY_NAME "TALE"
   BUNDLE_ID "io.github.murg-a.tale"
-  ICON_BIG icon.png # da native/icon.svg
-  ICON_SMALL icon-small.png # da icon.svg, con meno anelli
+  ICON_BIG icon.png # da icon.svg
   NEEDS_WEB_BROWSER TRUE
   NEEDS_WEBVIEW2 TRUE
   MICROPHONE_PERMISSION_ENABLED TRUE
@@ -59,7 +58,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   include(GNUInstallDirs)
   install(PROGRAMS $<TARGET_FILE:tale> DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME tale-amp COMPONENT app)
   install(FILES linux/tale-amp.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT app)
-  install(FILES icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME tale-amp.svg COMPONENT app)
+  install(FILES ${REPO}/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME tale-amp.svg COMPONENT app)
   install(FILES copyright DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/tale-amp COMPONENT app)
 else()
   install(TARGETS tale BUNDLE DESTINATION . COMPONENT app RUNTIME DESTINATION . COMPONENT app)
@@ -74,7 +73,7 @@ endif()
 set(CPACK_INSTALL_CMAKE_PROJECTS "${CMAKE_BINARY_DIR};TALE;app;/")
 set(CPACK_PACKAGE_NAME tale-amp)
 set(CPACK_PACKAGE_VENDOR "TALE")
-set(CPACK_PACKAGE_CONTACT "TALE <https://github.com/murg-a/guitamp>")
+set(CPACK_PACKAGE_CONTACT "TALE <https://github.com/murg-a/TALE>")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Guitar amp simulator: Tone, Amp & Loudspeaker Emulator")
 set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
 if(NOT APPLE) # toglierebbe la firma
@@ -82,7 +81,7 @@ if(NOT APPLE) # toglierebbe la firma
 endif()
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
 set(CPACK_DEBIAN_PACKAGE_SECTION sound)
-set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/murg-a/guitamp")
+set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/murg-a/TALE")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 # Queste si caricano mentre il programma gira, quindi shlibdeps non le vede.
 set(CPACK_DEBIAN_PACKAGE_DEPENDS "libwebkit2gtk-4.1-0, libgtk-3-0t64 | libgtk-3-0, pipewire-jack, libx11-6, libxext6, libxcursor1, libxinerama1, libxrandr2, libxrender1, libxi6")

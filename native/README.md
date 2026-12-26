@@ -8,7 +8,7 @@ The window and the audio use [JUCE](https://juce.com) (AGPLv3, compatible with T
 ## Install on Linux Mint 22
 
 Download `tale-linux-deb` from the latest successful run of
-[App](https://github.com/murg-a/guitamp/actions/workflows/app.yml) (you need a GitHub account), extract the
+[App](https://github.com/murg-a/TALE/actions/workflows/app.yml) (you need a GitHub account), extract the
 file and open it with a double click, or run:
 
 ```sh

@@ -64,4 +64,4 @@ aggiornano poi la correzione di volume in `NamAmp.cpp` (`guitamp-render . --meas
 - `amp-*.f32`: NeuralAmpModelerCore. Si rifanno con `nam_reference.cpp`.
 - `drive-*.f32`: le distorsioni del primo prototipo web, che non è più nel repository. Il codice e il
   programma che li ha generati (`core/tests/golden/drives.mjs`) restano nel ramo
-  [`versione-stabile-core`](https://github.com/murg-a/guitamp/tree/versione-stabile-core).
+  [`versione-stabile-core`](https://github.com/murg-a/TALE/tree/versione-stabile-core).
