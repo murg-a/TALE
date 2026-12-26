@@ -22,7 +22,7 @@ Fuori dal progetto, per ora: plugin per DAW, pedale fisico, catalogo online, acc
 | Tema | Decisione |
 |---|---|
 | Nome | TALE: Tone, Amp & Loudspeaker Emulator. Fino a dicembre 2026 si chiamava GuitAmp |
-| Logo | Cerchi di un cono con la lancetta di una manopola; scritta in Archivo stretto |
+| Logo | Bianco caldo su nero, lancetta arancione, niente viola. Tre cerchi di un cono con la lancetta di una manopola; scritta in Archivo stretto |
 | Licenza | GPLv3; i componenti di terzi mantengono la propria |
 | Tecnologia | Core in C++, anche in WebAssembly. App native con JUCE e la stessa interfaccia del browser |
 | File dell'utente | Le IR si possono caricare, i modelli `.nam` no: gli ampli li sceglie il progetto |
