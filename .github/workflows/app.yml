@@ -3,6 +3,7 @@ name: App
 on:
   push:
     branches: [main]
+    tags: ['v*'] # un'uscita: vedi il lavoro "release"
     paths: ['native/**', 'core/**', 'app/**', 'assets/**', 'presets/**', 'index.html', '.github/workflows/app.yml']
   pull_request:
     paths: ['native/**', 'core/**', 'app/**', 'assets/**', 'presets/**', 'index.html', '.github/workflows/app.yml']
@@ -103,3 +104,29 @@ jobs:
           name: schermata-${{ matrix.name }}
           path: schermata.png
           if-no-files-found: ignore
+
+  # Con un tag come v0.4.1, i pacchetti appena provati vanno nella pagina delle uscite.
+  # Titolo e testo sono in docs/uscite/0.4.1.md: la prima riga è il titolo.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tale-*
+          path: pacchetti
+          merge-multiple: true
+      - name: Pubblica
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          notes=docs/uscite/$version.md
+          packages=("pacchetti/tale-amp_${version}_amd64.deb" "pacchetti/TALE-$version-Windows.exe" "pacchetti/TALE-$version-macOS.dmg")
+          ls -l "$notes" "${packages[@]}" # si ferma se il tag non corrisponde alla versione dei pacchetti
+          tail -n +2 "$notes" > testo.md
+          gh release create "$GITHUB_REF_NAME" "${packages[@]}" --verify-tag --prerelease \
+            --title "$(head -n 1 "$notes" | sed 's/^# //')" --notes-file testo.md

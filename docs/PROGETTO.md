@@ -38,6 +38,7 @@ Fuori dal progetto, per ora: plugin per DAW, pedale fisico, catalogo online, acc
 | Drop Tune | Un pedale semplice: interruttore e semitoni |
 | Aspetto | Flat e sobrio. Pezzo spento solo bordo, acceso pieno. Rosso solo quando il segnale è al limite |
 | Manopole | Rigide e precise. I valori sono confermati e non si cambiano |
+| Uscite | Ogni uscita ha un genere letterario come titolo. La prima è Mystery, una beta per gli amici |
 | Lingua | Interfaccia inglese di partenza, italiano nelle opzioni, altre lingue più avanti. In inglese anche README e guida all'installazione; gli altri documenti in italiano |
 | Versione online | Resta, per provare TALE senza installarlo |
 

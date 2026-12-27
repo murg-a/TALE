@@ -7,9 +7,8 @@ The window and the audio use [JUCE](https://juce.com) (AGPLv3, compatible with T
 
 ## Install on Linux Mint 22
 
-Download `tale-linux-deb` from the latest successful run of
-[App](https://github.com/murg-a/TALE/actions/workflows/app.yml) (you need a GitHub account), extract the
-file and open it with a double click, or run:
+Download the `.deb` file from the [releases page](https://github.com/murg-a/TALE/releases) and open it with a
+double click, or run:
 
 ```sh
 sudo apt install ./tale-amp_*_amd64.deb
@@ -27,8 +26,8 @@ everything is in place you can delete it.
 
 ## Install on Windows and macOS
 
-From the same page, `tale-windows` or `tale-macos`. The packages are not signed, so the system asks
-for confirmation the first time.
+The files are on the same [releases page](https://github.com/murg-a/TALE/releases). The packages are not
+signed, so the system asks for confirmation the first time.
 
 - **Windows 10 and 11.** Open `TALE-*-Windows.exe`. If "Windows protected your PC" appears: More info,
   Run anyway. You do not need to be an administrator. For low latency, install the ASIO driver of your
@@ -47,6 +46,14 @@ package, as shown there.
 cmake -S native -B native/build && cmake --build native/build --parallel
 (cd native/build && cpack -G DEB)   # Linux; Windows: -G INNOSETUP, macOS: -G DragNDrop
 ```
+
+### Releases
+
+Set the version in `CMakeLists.txt`, write `docs/uscite/<version>.md` (the first line is the title) and, once
+everything is in `main`, push the tag `v<version>`. GitHub builds and tests the packages, then publishes them.
+
+The packages of every other build are in the runs of
+[App](https://github.com/murg-a/TALE/actions/workflows/app.yml): you need a GitHub account, and they expire.
 
 ## How it works
 
