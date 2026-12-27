@@ -30,6 +30,7 @@ Fuori dal progetto, per ora: plugin per DAW, pedale fisico, catalogo online, acc
 | Distorsioni | Ordine fisso: Green Scream, Blue Drive, Chainsaw Grit, Wizard Fuzz |
 | Motivi | Ogni pedale ha un motivo a linee ispirato a quello che fa al suono, ripetuto in piccolo nella catena. Quelli degli effetti seguono le manopole |
 | Bypass | Separati per ampli e cassa |
+| Nomi delle casse | Solo la misura: 1x12, 2x12, 4x12. I marchi restano nei crediti, per la provenienza dei file |
 | Gate | Uno solo, in alto accanto ai preset |
 | Link | Cambiando ampli cambiano cassa e microfoni; le modifiche a mano restano con quell'ampli fino al prossimo preset |
 | Preset Default | Eclipse a metà corsa con la sua cassa: cambiando ampli vale come tre preset |
@@ -60,7 +61,6 @@ Tutto prima della versione pubblica.
 - Nome del pedale di pitch, per ora "Pitch Bend". "Whammy" è un marchio registrato; una proposta è
   "Sky Bend", da verificare.
 - Conferma del nome Slow Tide.
-- Nomi delle casse, che oggi sono marchi: Eminence, Celestion, Mesa.
 - Se tenere i 13 preset attuali, e i nomi nuovi dati a quattro di loro: Pushed Vulcan, Tight Eclipse,
   Tamed chainsaw, Wall of fuzz (in italiano Vulcan spinto, Eclipse stretto, Chainsaw domato, Muro di fuzz).
 - Conferma della [mappa MIDI](TECNICO.md#7-midi) di partenza.

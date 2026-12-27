@@ -20,12 +20,13 @@ Il segnale è mono fino all'EQ, stereo dal chorus in poi.
 
 | Ampli | Cattura | Cassa abbinata | Microfono |
 |---|---|---|---|
-| **Lagoon** (clean) | Fender Deluxe Reverb | 1x12 Eminence | dinamico, posizione 2,5, 10 cm |
-| **Vulcan** (crunch) | Marshall JCM800 | 2x12 Celestion | dinamico, posizione 3, 7 cm |
-| **Eclipse** (lead) | EVH 5153, con un boost già davanti | 4x12 Mesa | condensatore, posizione 2, 8 cm |
+| **Lagoon** (clean) | Fender Deluxe Reverb | 1x12 | dinamico, posizione 2,5, 10 cm |
+| **Vulcan** (crunch) | Marshall JCM800 | 2x12 | dinamico, posizione 3, 7 cm |
+| **Eclipse** (lead) | EVH 5153, con un boost già davanti | 4x12 | condensatore, posizione 2, 8 cm |
 
 Autori, licenze e dubbi sulla provenienza sono in [`assets/CREDITS.md`](../assets/CREDITS.md). Le misure
-delle casse Eminence e Celestion sono etichette nostre: la fonte non le indica.
+1x12 e 2x12 sono etichette nostre: la fonte non le indica. Nei preset le casse mantengono gli identificativi
+`eminence`, `celestion` e `mesa`, così quelli già salvati continuano ad aprirsi.
 
 - **Ampli.** Modelli NAM A2 a 48 kHz, ognuno con una rete completa e una leggera per i computer lenti. Con la
   scheda a un'altra frequenza il core converte, con circa 0,8 ms di ritardo in più.

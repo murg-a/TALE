@@ -128,7 +128,7 @@ test('una IR propria si carica e si toglie', async () => {
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('.cab:has-text("Load your own IR")')]);
   await chooser.setFiles({ name: 'mia.wav', mimeType: 'audio/wav', buffer: readFileSync(new URL('assets/ir/eminence.wav', REPO)) });
   await until('IR in uso', async () => await value('cab.model') === 'user');
-  await page.click('.cab:has-text("4x12 Mesa")');
+  await page.click('.cab:has-text("4x12")');
   await page.click('.cab-remove');
   await until('IR tolta', async () => await page.locator('.cab-remove').count() === 0);
 });
