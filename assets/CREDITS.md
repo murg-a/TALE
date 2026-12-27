@@ -13,9 +13,9 @@ dicembre 2026 si aspetta una risposta da TONE3000.
 | `nam/5153.nam` (Eclipse) | EVH 5153 con boost | [pipppriss](https://www.tone3000.com/pipppriss), [ringraziato da TONE3000](https://www.tone3000.com/blog/introducing-the-nam-web-player) per il contributo. La sua pagina riporta però la licenza T3K | Basso |
 | `nam/deluxe-a2.nam` (Lagoon) | Fender Deluxe Reverb | Ignoto; nel file c'è solo "tone3000" | Medio |
 | `nam/jcm.nam` (Vulcan) | Marshall JCM800 | Ignoto | Medio |
-| `ir/eminence.wav` | "Eminence Governor" | Ignoto | Alto |
-| `ir/celestion.wav` | "Celestion G12 Vintage" | Ignoto. Il formato è uno di quelli delle IR commerciali di Celestion | Alto |
-| `ir/mesa.wav` | "Mesa 412 OS" | Ignoto | Alto |
+| `ir/eminence.wav` (1x12) | "Eminence Governor" | Ignoto | Alto |
+| `ir/celestion.wav` (2x12) | "Celestion G12 Vintage" | Ignoto. Il formato è uno di quelli delle IR commerciali di Celestion | Alto |
+| `ir/mesa.wav` (4x12) | "Mesa 412 OS" | Ignoto | Alto |
 | `di-reference.wav` | 4 secondi di "Brit - Guitar.wav" | Ignoto | Medio |
 
 Le IR sono le più delicate perché Eminence e Celestion vendono quelle dei propri coni. Questa è una verifica
