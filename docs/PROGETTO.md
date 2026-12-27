@@ -47,7 +47,7 @@ Fuori dal progetto, per ora: plugin per DAW, pedale fisico, catalogo online, acc
 - [ ] MIDI provato con un controller vero
 - [ ] Latenza misurata con una scheda vera
 - [ ] Provenienza chiarita, o file sostituito, per ogni ampli e cassa ([crediti](../assets/CREDITS.md))
-- [ ] Preset di fabbrica: raccolta di 15 pronta, da provare a orecchio. Se cambia un ampli o una cassa, si ritoccano
+- [ ] Preset di fabbrica: raccolta di 16, approvata da Andre (manca l'ascolto di Lagoon Haze). Se cambia un ampli o una cassa, si ritoccano
 - [ ] Prima versione pubblica, con guida all'installazione e per chi vuole contribuire
 
 **È finita quando**, su ognuno dei tre sistemi, una persona che non conosce il progetto installa TALE
@@ -61,8 +61,6 @@ Tutto prima della versione pubblica.
   "Sky Bend", da verificare.
 - Conferma del nome Slow Tide.
 - Nomi delle casse, che oggi sono marchi: Eminence, Celestion, Mesa.
-- Conferma dei dieci preset aggiunti ai quattro di Andre (Clean Wave ed Eclipse Rhythm 1, 2 e 3), e dei loro
-  nomi. I nomi dei preset restano uguali in ogni lingua.
 - Conferma della [mappa MIDI](TECNICO.md#7-midi) di partenza.
 - Firma delle app su macOS e Windows, che può avere un costo.
 

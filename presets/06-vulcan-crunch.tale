@@ -19,10 +19,7 @@
     "cab.cond.on": false,
     "cab.dyn.position": 2.5,
     "cab.dyn.distance": 3,
-    "reverb.on": true,
-    "reverb.decay": 1,
-    "reverb.tone": 5,
-    "reverb.mix": 5
+    "reverb.on": false
   },
   "files": {}
 }

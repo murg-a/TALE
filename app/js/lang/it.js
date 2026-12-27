@@ -81,6 +81,7 @@ export default {
   'Clean Dawn': 'Clean Dawn',
   'Clean Echo': 'Clean Echo',
   'Warm Blues': 'Warm Blues',
+  'Lagoon Haze': 'Lagoon Haze',
   'Vulcan Crunch': 'Vulcan Crunch',
   'Vulcan Drive': 'Vulcan Drive',
   'Eclipse Rhythm 1': 'Eclipse Rhythm 1',
