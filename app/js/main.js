@@ -27,8 +27,9 @@ try { factory = await host.init(); } catch (err) {
   throw err;
 }
 const mine = [];
+const unreadable = [];
 for (const p of myPresets.load()) {
-  try { await host.presetValues(p); mine.push(p); } catch { /* un preset illeggibile non si mostra */ }
+  try { await host.presetValues(p); mine.push(p); } catch { unreadable.push(p); }
 }
 
 // ---------- I pezzi ----------
@@ -41,7 +42,7 @@ const ui = new Widgets(store, set);
 /** Quello che serve a ogni pezzo dell'interfaccia. */
 const app = { host, store, set, run, ui, notice, save, audio, status, language, changeLanguage };
 
-const presets = presetBox(app, factory, mine);
+const presets = presetBox(app, factory, mine, unreadable);
 const irs = await userIrs(app, presets.now);
 app.actions = irs.actions;
 const sound = audioPanel(app);
@@ -155,10 +156,16 @@ draw();
 
 host.list = presets.list();
 await irs.restore(saved.ir);
-await host.restore({
-  sound: saved.sound, settings: saved.settings, light: saved.light,
-  preset: saved.sound ? presets.find(saved.preset) : 0, // al primo avvio il preset Default
-});
+const { sound: lastSound, settings, light } = saved;
+try {
+  // Al primo avvio il preset Default.
+  await host.restore({ sound: lastSound, settings, light, preset: lastSound ? presets.find(saved.preset) : 0 });
+} catch (err) {
+  // Un suono che non si legge non deve impedire di suonare, né di salvare da qui in poi.
+  console.warn(err);
+  await host.restore({ settings, light, preset: 0 });
+  notice(t('The last sound cannot be read: starting again from the Default preset.'), true);
+}
 presets.draw();
 status.idle();
 ready = true;

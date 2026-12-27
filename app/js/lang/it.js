@@ -71,6 +71,7 @@ export default {
   'Delete {name}': 'Elimina {name}',
   Delete: 'Elimina',
   'Preset opened: {name}': 'Preset aperto: {name}',
+  'The last sound cannot be read: starting again from the Default preset.': 'L\'ultimo suono non si legge: si riparte dal preset Default.',
   'All presets': 'Tutti i preset',
   'Previous preset': 'Preset precedente',
   'Next preset': 'Preset successivo',

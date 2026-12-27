@@ -250,7 +250,9 @@ void Bridge::addFileCalls() {
                           [this, text](const juce::FileChooser& c) {
                             const auto f = c.getResult();
                             if (f == juce::File()) return;
-                            const auto target = f.hasFileExtension("tale") ? f : f.withFileExtension("tale");
+                            // L'estensione si aggiunge: in "Riff 2.0" lo ".0" fa parte del nome. Su quel file la finestra
+                            // non ha chiesto conferma, quindi se c'è già non si tocca.
+                            const auto target = f.hasFileExtension("tale") ? f : f.getSiblingFile(f.getFileName() + ".tale").getNonexistentSibling();
                             if (!target.replaceWithText(text)) emit("notice", "cannot write: " + target.getFullPathName());
                           });
     return {};

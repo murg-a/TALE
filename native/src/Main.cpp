@@ -104,6 +104,20 @@ public:
   void closeButtonPressed() override { juce::JUCEApplication::getInstance()->systemRequestedQuit(); }
 };
 
+// Chi usava il programma quando si chiamava GuitAmp ritrova impostazioni, preset e IR. Si copia, non si
+// sposta: su Windows spostare la cartella fallisce se GuitAmp è ancora aperto, e così chi torna indietro
+// ha ancora i suoi dati. La cartella nuova compare solo a copia finita.
+void takeOver(const juce::File& old, const juce::File& folder) {
+  if (folder.exists() || !old.isDirectory()) return;
+  const auto draft = folder.getSiblingFile("TALE-import");
+  draft.deleteRecursively();
+  bool ok = draft.createDirectory().wasOk();
+  for (const char* name : {"session.json", "presets.json", "irs.json"})
+    if (const auto f = old.getChildFile(name); f.existsAsFile()) ok = f.copyFileTo(draft.getChildFile(name)) && ok;
+  if (const auto irs = old.getChildFile("ir"); irs.isDirectory()) ok = irs.copyDirectoryTo(draft.getChildFile("ir")) && ok;
+  if (!ok || !draft.moveFileTo(folder)) draft.deleteRecursively();
+}
+
 class App final : public juce::JUCEApplication {
 public:
   const juce::String getApplicationName() override { return JUCE_APPLICATION_NAME_STRING; }
@@ -116,9 +130,8 @@ public:
 #else
     const auto root = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory);
 #endif
-    // Chi usava il programma quando si chiamava GuitAmp ritrova impostazioni, preset e IR.
-    const auto folder = root.getChildFile("TALE"), old = root.getChildFile("GuitAmp");
-    if (!folder.exists() && old.isDirectory()) old.moveFileTo(folder);
+    const auto folder = root.getChildFile("TALE");
+    takeOver(root.getChildFile("GuitAmp"), folder);
     window_ = std::make_unique<Window>(folder);
   }
   void anotherInstanceStarted(const juce::String&) override {

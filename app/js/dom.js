@@ -31,6 +31,17 @@ export function popAt(el, x, y) {
   el.style.top = `${Math.max(8, Math.min(y, innerHeight - r.height - 8))}px`;
 }
 
+let picker; // finché la finestra è aperta va tenuto qui: WebKit butterebbe via l'input, e con lui la scelta
+/** Fa scegliere un file; null se si annulla. */
+export function pickFile(accept) {
+  return new Promise((resolve) => {
+    picker = Object.assign(document.createElement('input'), { type: 'file', accept });
+    picker.onchange = () => resolve(picker.files[0] ?? null);
+    picker.oncancel = () => resolve(null);
+    picker.click();
+  });
+}
+
 /** I valori dei parametri, con avviso solo a chi guarda quelli cambiati. */
 export class Store {
   constructor(params) {
