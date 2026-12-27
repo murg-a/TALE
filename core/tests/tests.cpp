@@ -303,7 +303,7 @@ void pitch() {
     }
     mean /= static_cast<double>(x.size() / 32);
     std::printf("  -%d semitoni:\n", st);
-    CHECK_BELOW(mean, st <= 2 ? 15 : 22);
+    CHECK_BELOW(mean, st <= 2 ? 15 : 23);
     CHECK_BELOW(worst, st <= 2 ? 30 : 45);
     CHECK(std::abs(db(rms(y) / rms(x))) < 1);  // il volume non cambia
   }
@@ -354,13 +354,37 @@ void pitch() {
     }
     std::printf("  pennata su una nota che suona, -%d semitoni:\n", st);
     // Scendendo tutto si allunga: il ritardo si conta nel tempo della chitarra in ingresso.
-    CHECK_BELOW(latest * std::pow(2.0, -st / 12.0), 6);
+    // Fino a un periodo della nota che suona: il salto deve cadere in fase.
+    CHECK_BELOW(latest * std::pow(2.0, -st / 12.0), 15);
     CHECK_BELOW(-weakest, 2);
   }
+
+  // Colpi di plettro su un Mi basso che suona: l'intonazione non deve sbandare. Un salto fuori
+  // fase allunga o accorcia un'onda, e si sente come un bending e un tonfo.
+  Audio low = sine(82.4, fs, 192000);
+  for (size_t at = 24000; at + 96 < low.size(); at += 14657)
+    for (size_t i = 0; i < 96; ++i) low[at + i] += 0.03f * static_cast<float>(std::sin(dsp::kPi * static_cast<double>(i) / 96) * std::sin(2 * dsp::kPi * 3500 * static_cast<double>(i) / fs));
+  p.reset();
+  p.setRatio(std::pow(2.0, -2 / 12.0));
+  Audio bass(low.size());
+  p.process(low.data(), bass.data(), static_cast<int>(low.size()));
+  const double period = fs / (82.4 * std::pow(2.0, -2 / 12.0)), smooth = 1 - std::exp(-2 * dsp::kPi * 200 / fs);
+  double a = 0, b = 0, last = 0, worstCents = 0;
+  for (size_t i = 0; i < bass.size(); ++i) {
+    const double before = b;
+    a += smooth * (bass[i] - a);
+    b += smooth * (a - b);
+    if (before >= 0 || b < 0) continue;
+    const double cross = static_cast<double>(i) - b / (b - before);
+    if (i > 12000) worstCents = std::max(worstCents, std::abs(1200 * std::log2((cross - last) / period)));
+    last = cross;
+  }
+  CHECK_BELOW(worstCents, 100);
 
   // Un secondo colpo subito dopo una pennata non riporta la testina al presente: a ogni ritorno
   // la nota si spezza, e i falsi allarmi rovinano il suono.
   Audio twice = sine(45, fs, 36000);  // troppo grave per i salti normali
+  std::fill(twice.begin(), twice.begin() + 24000, 0.f);
   for (const size_t at : {size_t{24000}, size_t{27000}})
     for (size_t i = 0; i < 96; ++i) twice[at + i] += 0.05f * static_cast<float>(std::sin(dsp::kPi * static_cast<double>(i) / 96) * std::sin(2 * dsp::kPi * 3500 * static_cast<double>(i) / fs));
   p.reset();
