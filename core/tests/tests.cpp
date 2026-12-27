@@ -692,7 +692,7 @@ void limiter() {
 
 void presets() {
   const auto all = factory();
-  CHECK(all.size() == 14);
+  CHECK(all.size() == 15);
   Rig rig;
   const auto x = di(0, 96000);
   for (const auto& [name, p] : all) {

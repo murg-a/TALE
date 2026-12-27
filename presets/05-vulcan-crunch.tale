@@ -1,0 +1,28 @@
+{
+  "format": "tale-preset",
+  "version": 1,
+  "name": "Vulcan Crunch",
+  "author": "TALE",
+  "params": {
+    "gate.on": true,
+    "gate.threshold": -57,
+    "amp.model": "vulcan",
+    "amp.gain": 3.2,
+    "amp.bass": 5,
+    "amp.middle": 6,
+    "amp.treble": 5.4,
+    "amp.presence": 5.6,
+    "amp.master": 4.7,
+    "cab.model": "celestion",
+    "cab.link": true,
+    "cab.dyn.on": true,
+    "cab.cond.on": false,
+    "cab.dyn.position": 2.5,
+    "cab.dyn.distance": 3,
+    "reverb.on": true,
+    "reverb.decay": 1,
+    "reverb.tone": 5,
+    "reverb.mix": 5
+  },
+  "files": {}
+}

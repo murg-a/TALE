@@ -19,7 +19,7 @@ const texts = new Set([
 const holes = (s) => [...s.matchAll(/\{\w+\}/g)].map(String).sort();
 
 test('i testi si trovano nel codice', () => {
-  for (const s of ['Turn on', 'polyphonic', 'Classic rock', 'the IR is empty', 'cannot write']) assert.ok(texts.has(s), s);
+  for (const s of ['Turn on', 'polyphonic', 'Swedish Saw', 'the IR is empty', 'cannot write']) assert.ok(texts.has(s), s);
 });
 
 for (const [code, { name, texts: translated }] of Object.entries(LANGUAGES)) {

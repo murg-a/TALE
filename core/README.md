@@ -13,7 +13,7 @@ Servono CMake 3.20 e un compilatore C++17. Nessun'altra dipendenza.
 cmake -S core -B build && cmake --build build --parallel
 ctest --test-dir build                       # tutti i test
 build/guitamp-bench .                        # quanto lavora il processore
-build/guitamp-render . ingresso.wav uscita.wav presets/07-tight-eclipse.tale drop.on=1 drop.semitones=2
+build/guitamp-render . ingresso.wav uscita.wav presets/08-eclipse-rhythm-2.tale drop.on=1 drop.semitones=2
 ```
 
 Per il browser, con [Emscripten](https://emscripten.org) installato:

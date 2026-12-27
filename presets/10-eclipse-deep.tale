@@ -1,0 +1,31 @@
+{
+  "format": "tale-preset",
+  "version": 1,
+  "name": "Eclipse Deep",
+  "author": "TALE",
+  "params": {
+    "gate.on": true,
+    "gate.threshold": -52,
+    "drop.on": true,
+    "drop.semitones": 2,
+    "green.on": true,
+    "green.drive": 0,
+    "green.tone": 5.8,
+    "green.level": 7,
+    "amp.model": "eclipse",
+    "amp.gain": 2.6,
+    "amp.bass": 5,
+    "amp.middle": 4.6,
+    "amp.treble": 5.6,
+    "amp.presence": 5.6,
+    "amp.master": 5.1,
+    "cab.model": "mesa",
+    "cab.link": true,
+    "cab.dyn.on": true,
+    "cab.cond.on": false,
+    "cab.dyn.position": 5,
+    "cab.dyn.distance": 1,
+    "reverb.on": false
+  },
+  "files": {}
+}

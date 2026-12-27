@@ -1,0 +1,32 @@
+{
+  "format": "tale-preset",
+  "version": 1,
+  "name": "Fuzz Wall",
+  "author": "TALE",
+  "params": {
+    "gate.on": true,
+    "gate.threshold": -56,
+    "wizard.on": true,
+    "wizard.sustain": 7.5,
+    "wizard.tone": 6,
+    "wizard.volume": 4.8,
+    "amp.model": "vulcan",
+    "amp.gain": 3,
+    "amp.bass": 4.2,
+    "amp.middle": 6.8,
+    "amp.treble": 5.2,
+    "amp.presence": 5,
+    "amp.master": 4.5,
+    "cab.model": "celestion",
+    "cab.link": true,
+    "cab.dyn.on": true,
+    "cab.cond.on": false,
+    "cab.dyn.position": 2.5,
+    "cab.dyn.distance": 4,
+    "reverb.on": true,
+    "reverb.decay": 1.6,
+    "reverb.tone": 4.5,
+    "reverb.mix": 8
+  },
+  "files": {}
+}
