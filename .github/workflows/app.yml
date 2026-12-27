@@ -56,6 +56,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get install -y xvfb imagemagick ./build/*.deb
+          grep -q TONE3000 /usr/share/doc/tale-amp/licenses/MIT-TONE3000.txt
           Xvfb :9 -screen 0 1440x900x24 & sleep 2
           DISPLAY=:9 tale-amp & app=$!
           sleep 20
@@ -65,6 +66,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           hdiutil attach -nobrowse -mountpoint /tmp/dmg build/*.dmg
+          grep -q TONE3000 /tmp/dmg/licenses/MIT-TONE3000.txt
           cp -R /tmp/dmg/TALE.app /Applications/
           codesign --verify --deep --strict --verbose=2 /Applications/TALE.app
           lipo /Applications/TALE.app/Contents/MacOS/TALE -verify_arch arm64 x86_64
@@ -78,6 +80,7 @@ jobs:
         run: |
           $setup = Start-Process (Get-Item build/TALE-*.exe) '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
           if ($setup.ExitCode) { throw "Installazione fallita: $($setup.ExitCode)" }
+          if (!(Test-Path "$env:LOCALAPPDATA/Programs/TALE/licenses/MIT-TONE3000.txt")) { throw 'Mancano le licenze' }
           (New-Object -ComObject Shell.Application).MinimizeAll() # le finestre della macchina di prova
           $app = Start-Process "$env:LOCALAPPDATA/Programs/TALE/TALE.exe" -PassThru
           Start-Sleep 20
