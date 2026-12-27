@@ -5,8 +5,8 @@
 A free and open source guitar amp simulator. Plug in your guitar, choose a preset and play.
 
 - **In the browser:** <https://murg-a.github.io/TALE/>, with Google Chrome or Edge. Nothing to install.
-- **Apps for Linux, macOS and Windows:** test versions, [how to install them](native/README.md). They have
-  less latency than the browser.
+- **Apps for Linux, macOS and Windows:** [download the beta](https://github.com/murg-a/TALE/releases) and see
+  [how to install it](native/README.md). They have less latency than the browser.
 
 The interface is in English and Italian: **Options → Language**.
 
