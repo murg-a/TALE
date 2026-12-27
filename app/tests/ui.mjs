@@ -170,6 +170,24 @@ test('acceso suona, e spegnendo tutto resta com\'è', async () => {
   assert.equal(await value('amp.model'), 'lagoon');
 });
 
+test('trascinando manopole e cursori il testo attorno non si seleziona', async () => {
+  const drag = async (selector, dy) => {
+    const b = await page.locator(selector).first().boundingBox();
+    const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y + dy, { steps: 8 });
+    const selected = await page.evaluate(() => String(getSelection()));
+    await page.mouse.up();
+    assert.equal(selected, '', selector);
+  };
+  await page.click('.tile:has(b:text-is("EQ"))');
+  await drag('.dial:visible', 180);
+  await drag('.knob-name:visible', 180);
+  await drag('.fader:visible', 200);
+  await drag('.band > span:last-child:visible', -200);
+});
+
 test('la lingua si cambia nelle opzioni, e il suono resta', async () => {
   await page.click('.arrow[aria-label="Next preset"]');
   await until('un altro preset', async () => await preset() === 'Clean with delay');
