@@ -3,10 +3,9 @@ name: App
 on:
   push:
     branches: [main]
-    tags: ['v*'] # un'uscita: vedi il lavoro "release"
-    paths: ['native/**', 'core/**', 'app/**', 'assets/**', 'presets/**', 'index.html', '.github/workflows/app.yml']
+    paths: ['native/**', 'core/**', 'app/**', 'assets/**', 'presets/**', 'index.html', 'docs/uscite/**', '.github/workflows/app.yml']
   pull_request:
-    paths: ['native/**', 'core/**', 'app/**', 'assets/**', 'presets/**', 'index.html', '.github/workflows/app.yml']
+    paths: ['native/**', 'core/**', 'app/**', 'assets/**', 'presets/**', 'index.html', 'docs/uscite/**', '.github/workflows/app.yml']
 
 permissions:
   contents: read
@@ -105,28 +104,40 @@ jobs:
           path: schermata.png
           if-no-files-found: ignore
 
-  # Con un tag come v0.4.1, i pacchetti appena provati vanno nella pagina delle uscite.
-  # Titolo e testo sono in docs/uscite/0.4.1.md: la prima riga è il titolo.
+  # Se in main c'è il testo di una versione non ancora uscita, i pacchetti appena provati vanno nella pagina
+  # delle uscite. Titolo e testo sono in docs/uscite/<versione>.md: la prima riga è il titolo.
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-tags: true, fetch-depth: 0 }
+      - name: C'è una versione da pubblicare?
+        id: check
+        run: |
+          version=$(sed -n 's/^project(TALE VERSION \([0-9.]*\).*/\1/p' native/CMakeLists.txt)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ -f "docs/uscite/$version.md" ] && ! git rev-parse -q --verify "refs/tags/v$version"; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/download-artifact@v4
+        if: steps.check.outputs.publish
         with:
           pattern: tale-*
           path: pacchetti
           merge-multiple: true
       - name: Pubblica
-        env: { GH_TOKEN: '${{ github.token }}' }
+        if: steps.check.outputs.publish
         run: |
-          version=${GITHUB_REF_NAME#v}
+          version=${{ steps.check.outputs.version }}
           notes=docs/uscite/$version.md
-          packages=("pacchetti/tale-amp_${version}_amd64.deb" "pacchetti/TALE-$version-Windows.exe" "pacchetti/TALE-$version-macOS.dmg")
-          ls -l "$notes" "${packages[@]}" # si ferma se il tag non corrisponde alla versione dei pacchetti
           tail -n +2 "$notes" > testo.md
-          gh release create "$GITHUB_REF_NAME" "${packages[@]}" --verify-tag --prerelease \
-            --title "$(head -n 1 "$notes" | sed 's/^# //')" --notes-file testo.md
+          gh release create "v$version" --target "$GITHUB_SHA" --prerelease \
+            --title "$(head -n 1 "$notes" | sed 's/^# //')" --notes-file testo.md \
+            "pacchetti/tale-amp_${version}_amd64.deb" "pacchetti/TALE-$version-Windows.exe" "pacchetti/TALE-$version-macOS.dmg"
