@@ -60,15 +60,21 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   install(FILES linux/tale-amp.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications COMPONENT app)
   install(FILES ${REPO}/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME tale-amp.svg COMPONENT app)
   install(FILES copyright DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/tale-amp COMPONENT app)
+  set(LICENSE_DIR ${CMAKE_INSTALL_DATADIR}/doc/tale-amp/licenses)
 else()
   install(TARGETS tale BUNDLE DESTINATION . COMPONENT app RUNTIME DESTINATION . COMPONENT app)
   install(FILES copyright DESTINATION . RENAME LICENSES.txt COMPONENT app)
+  set(LICENSE_DIR licenses)
   if(APPLE)
     # Senza certificato di Apple, ma almeno intera: i Mac con chip Apple non aprono un'app senza firma.
     install(CODE [[execute_process(COMMAND codesign --force --deep --sign -
       "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/TALE.app" COMMAND_ERROR_IS_FATAL ANY)]] COMPONENT app)
   endif()
 endif()
+# Le licenze chiedono che il loro testo accompagni ogni copia. Quella di TONE3000 vale per motore, modelli e IR.
+install(FILES ${REPO}/assets/LICENSE-tone3000 DESTINATION ${LICENSE_DIR} RENAME MIT-TONE3000.txt COMPONENT app)
+install(FILES ${REPO}/LICENSE DESTINATION ${LICENSE_DIR} RENAME GPL-3.0.txt COMPONENT app)
+install(FILES ${REPO}/app/fonts/OFL.txt DESTINATION ${LICENSE_DIR} COMPONENT app)
 # Solo i nostri file: JUCE vorrebbe installare anche i propri.
 set(CPACK_INSTALL_CMAKE_PROJECTS "${CMAKE_BINARY_DIR};TALE;app;/")
 set(CPACK_PACKAGE_NAME tale-amp)

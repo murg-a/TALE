@@ -1,12 +1,14 @@
 TALE
 Source code: https://github.com/murg-a/TALE
 License of the TALE code: GNU General Public License version 3
-(https://www.gnu.org/licenses/gpl-3.0.html)
+(https://www.gnu.org/licenses/gpl-3.0.html), see GPL-3.0.txt
+
+The license texts are in the "licenses" folder next to this file.
 
 This program also contains:
 
 - JUCE 9.0.7 (https://github.com/juce-framework/JUCE), GNU Affero General Public License
   version 3 (https://www.gnu.org/licenses/agpl-3.0.html).
-- The NAM A2 engine and the models and IRs by TONE3000, MIT license: see assets/CREDITS.md and
-  core/third_party/nam-a2-engine/LICENSE in the source code.
-- The Archivo typeface, SIL Open Font License 1.1: see app/fonts/OFL.txt.
+- The NAM A2 engine and the models and IRs by TONE3000, copyright (c) 2026 TONE3000, MIT license:
+  see MIT-TONE3000.txt. Details on each file: assets/CREDITS.md in the source code.
+- The Archivo typeface, SIL Open Font License 1.1: see OFL.txt.

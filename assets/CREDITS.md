@@ -5,8 +5,9 @@ che li distribuisce con licenza MIT (testo in `LICENSE-tone3000`). Sono identici
 `di-reference.wav`, che è un estratto.
 
 **La licenza vale solo se chi l'ha applicata ne aveva il diritto, e per la maggior parte dei file la fonte non
-dice chi li ha registrati.** Va chiarito, o i file vanno sostituiti, prima della versione pubblica. Dal 23
-dicembre 2026 si aspetta una risposta da TONE3000.
+dice chi li ha registrati.** Il 27 dicembre 2026 Andre ha deciso di usarli comunque, anche nella versione
+pubblica. Se TONE3000 o un autore obietta, il file si sostituisce. A TONE3000 abbiamo chiesto conferma il 23
+dicembre: la risposta non blocca l'uscita, ma va riportata qui.
 
 | File | Origine dichiarata | Autore | Rischio |
 |---|---|---|---|
