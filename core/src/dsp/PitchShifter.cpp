@@ -7,6 +7,8 @@ namespace guitamp::dsp {
 
 namespace {
 constexpr double kPi = 3.14159265358979323846;
+constexpr double kInPhase = 0.9;    // somiglianza oltre la quale un salto non si sente
+constexpr int kSplitWarmup = 160;  // campioni per avviare il filtro della dissolvenza in due bande
 constexpr double kMinDelay = 2.0;  // l'interpolatore legge un campione oltre la testina
 int nextPow2(int n) {
   int p = 1;
@@ -27,10 +29,13 @@ void PitchShifter::prepare(double sampleRate) {
   attackFade_ = ms(tuning_.attackFadeMs);
   attackMin_ = ms(tuning_.attackMinMs);
   attackMax_ = ms(tuning_.attackMaxMs);
+  attackLate_ = ms(tuning_.attackLateMs);
+  attackLowFade_ = ms(tuning_.attackLowFadeMs);
+  splitA_ = 1 - std::exp(-2 * kPi * 500.0 / fs_);
   searchEvery_ = ms(1.5);
   dec_ = std::max(1, static_cast<int>(std::lround(fs_ / 6000.0)));
   // Spazio per due salti, il tratto da confrontare e la dissolvenza.
-  const int size = nextPow2(2 * deepLag_ + window_ + 4 * fade_ + 64);
+  const int size = nextPow2(2 * deepLag_ + window_ + 4 * fade_ + kSplitWarmup + 64);
   buf_.assign(static_cast<size_t>(size), 0.f);
   mask_ = size - 1;
   const int lowSize = nextPow2(size / dec_ + 8);
@@ -61,7 +66,7 @@ void PitchShifter::reset() {
   fading_ = false;
   lp1_ = lp2_ = fast_ = slow_ = 0;
   hp1_ = hp2_ = pickFast_ = pickSlow_ = 0;
-  holdoff_ = 0;
+  holdoff_ = pending_ = 0;
 }
 
 // Interpolazione di Lagrange a sei punti (quattro quando la testina è vicina al presente).
@@ -106,6 +111,7 @@ void PitchShifter::startFade(double newDelay, double correlation, int length) {
   fadePos_ = 0;
   fadeLen_ = length;
   fading_ = true;
+  split_ = false;
 }
 
 void PitchShifter::search() {
@@ -201,19 +207,61 @@ bool PitchShifter::detectAttack(double x) {
 void PitchShifter::jumpToAttack() {
   // Un salto appena iniziato si annulla: la testina nuova non si sente ancora, e porterebbe il
   // colpo in uscita a mezza dissolvenza.
-  if (fading_ && 2 * fadePos_ < fadeLen_) delay_ = oldDelay_;
+  if (fading_ && 2 * fadePos_ < fadeLen_) {
+    delay_ = oldDelay_;
+    fading_ = false;
+  }
   const int margin = std::max(1, attackMin_ / 2);
   if (delay_ <= attackMin_ + margin) return;  // la testina è già lì
   const double limit = std::min<double>(attackMax_, delay_ - margin);
-  double bestC = -2, bestDelay = attackMin_;
+  // Il primo punto in fase a partire dal presente: un massimo della somiglianza, perché accanto
+  // al massimo l'onda è simile ma spostata. Intanto si tiene da parte il miglior ripiego.
+  double fallback = attackMin_, fallbackScore = -9, before = 2, here = -2;
+  double inPhase = -1, inPhaseC = 0;
   for (double d = attackMin_; d <= limit; d += 4) {
     const double c = fullRateCorrelation(delay_, d);
-    if (c > bestC) {
-      bestC = c;
-      bestDelay = d;
+    if (here >= kInPhase && here > before && here >= c) {
+      inPhase = d - 4;
+      inPhaseC = here;
+      break;
+    }
+    before = here;
+    here = c;
+    const double score = c - 0.1 * (d - attackMin_) / (0.001 * fs_);  // un ms vale 0,1 di somiglianza
+    if (score > fallbackScore) {
+      fallbackScore = score;
+      fallback = d;
     }
   }
-  startFade(bestDelay, bestC, attackFade_);
+  if (inPhase > 0) startFade(inPhase, inPhaseC, attackFade_);
+  else if (delay_ >= attackLate_ || quietBefore()) startSplitFade(fallback);
+  // Finché la testina non ha suonato il colpo, un salto normale lo scavalcherebbe.
+  pending_ = static_cast<int>(delay_ / ratio_) + attackMin_;
+}
+
+// Prima della pennata c'era quasi silenzio? Allora saltare non spezza niente.
+bool PitchShifter::quietBefore() const {
+  const auto power = [&](int from, int n) {
+    double e = 0;
+    for (int k = 0; k < n; k += 2) {
+      const double v = buf_[static_cast<size_t>((w_ - from - k) & mask_)];
+      e += v * v;
+    }
+    return e / n;
+  };
+  return power(static_cast<int>(delay_), static_cast<int>(0.010 * fs_)) < 0.1 * power(0, static_cast<int>(0.002 * fs_));
+}
+
+void PitchShifter::startSplitFade(double newDelay) {
+  const double from = delay_;
+  startFade(newDelay, 0, attackLowFade_);
+  split_ = true;
+  split1_ = split2_ = 0;
+  for (int k = kSplitWarmup; k > 0; --k) {
+    const double e = read(from + k * ratio_) - read(newDelay + k * ratio_);
+    split1_ += splitA_ * (e - split1_);
+    split2_ += splitA_ * (split1_ - split2_);
+  }
 }
 
 void PitchShifter::process(const float* in, float* out, int frames) {
@@ -232,6 +280,7 @@ void PitchShifter::process(const float* in, float* out, int frames) {
     }
 
     const bool attack = detectAttack(x);
+    if (pending_ > 0) --pending_;
     delay_ += drift;
     if (fading_) oldDelay_ += drift;
 
@@ -239,13 +288,22 @@ void PitchShifter::process(const float* in, float* out, int frames) {
       if (drift >= 0) jumpToAttack();
     } else if (!fading_ && ++searchPhase_ >= searchEvery_) {
       searchPhase_ = 0;
-      if (!unity) search();
-      else if (delay_ > kMinDelay + 1) startFade(kMinDelay, fullRateCorrelation(delay_, kMinDelay), fade_);
+      if (!unity) {
+        if (pending_ == 0) search();
+      } else if (delay_ > kMinDelay + 1) startFade(kMinDelay, fullRateCorrelation(delay_, kMinDelay), fade_);
     }
     // Protezione: nessuna testina può superare il presente.
     delay_ = std::max(delay_, kMinDelay);
 
-    if (fading_) {
+    if (fading_ && split_) {
+      const double now = read(delay_);
+      const double e = read(std::max(oldDelay_, kMinDelay)) - now;
+      split1_ += splitA_ * (e - split1_) + 1e-20;
+      split2_ += splitA_ * (split1_ - split2_);
+      const auto left = [&](int length) { return 0.5 + 0.5 * std::cos(kPi * std::min(1.0, (fadePos_ + 0.5) / length)); };
+      out[i] = static_cast<float>(now + split2_ * left(fadeLen_) + (e - split2_) * left(attackFade_));
+      if (++fadePos_ >= fadeLen_) fading_ = false;
+    } else if (fading_) {
       const double t = (fadePos_ + 0.5) / fadeLen_;
       const double b = 0.5 - 0.5 * std::cos(kPi * t);
       const double a = 1 - b;

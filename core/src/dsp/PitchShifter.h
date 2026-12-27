@@ -26,7 +26,11 @@ public:
     // Dove atterra la testina su una pennata nuova. Il minimo copre il tempo che serve per
     // riconoscerla: più vicino al presente, l'inizio del colpo andrebbe perso.
     double attackMinMs = 1.5;
-    double attackMaxMs = 3.0;
+    double attackMaxMs = 14.0;  // un periodo del Mi basso: c'è sempre un punto in fase
+    // Un salto fuori fase si sente come un tonfo e uno scatto di intonazione, soprattutto sulle
+    // note gravi. Se la testina è indietro meno di così, conviene lasciarla dov'è.
+    double attackLateMs = 14.5;  // con più ritardo di così un punto in fase col Mi basso c'è sempre
+    double attackLowFadeMs = 10.0;  // dissolvenza dei bassi, quando il salto fuori fase serve
   };
 
   PitchShifter() = default;
@@ -47,6 +51,8 @@ private:
   void search();
   bool detectAttack(double x);
   void jumpToAttack();
+  bool quietBefore() const;
+  void startSplitFade(double newDelay);
   void startFade(double newDelay, double correlation, int length);
   double fullRateCorrelation(double base, double candidate) const;
 
@@ -64,6 +70,9 @@ private:
   double rho_ = 1;
   int fadePos_ = 0;
   int fadeLen_ = 1;
+  // Dissolvenza in due bande: acuti veloci, bassi lenti. Filtra la differenza tra le testine.
+  bool split_ = false;
+  double splitA_ = 0, split1_ = 0, split2_ = 0;
 
   // Copia decimata, usata solo per cercare i punti di salto.
   int dec_ = 8;
@@ -74,7 +83,7 @@ private:
   double lp1_ = 0, lp2_ = 0, lpA_ = 0;
 
   int minLag_ = 0, maxLag_ = 0, baseLag_ = 0, deepLag_ = 0, window_ = 0, fade_ = 0, attackFade_ = 0;
-  int attackMin_ = 0, attackMax_ = 0;
+  int attackMin_ = 0, attackMax_ = 0, attackLate_ = 0, attackLowFade_ = 0;
   int searchEvery_ = 0, searchPhase_ = 0;
 
   // Rilevatore di pennate: volume, ed energia degli acuti veloce e lenta.
@@ -82,6 +91,7 @@ private:
   double hp1_ = 0, hp2_ = 0, hpA_ = 0;
   double pickFast_ = 0, pickSlow_ = 0, pickFastA_ = 0, pickSlowA_ = 0;
   int holdoff_ = 0;
+  int pending_ = 0;  // campioni prima che la testina abbia superato l'ultima pennata
 };
 
 }  // namespace guitamp::dsp
