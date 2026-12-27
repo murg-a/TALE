@@ -5,6 +5,7 @@
 // Lo stato passa dall'una all'altra, quindi l'interfaccia non vede differenza.
 import { GuitAmpCore, libraryFiles } from '../../core/web/guitamp-core.js';
 import { BUILT_IN, DEMO, best } from './devices.js';
+import { pickFile } from './dom.js';
 import { t } from './i18n.js';
 
 const url = (path) => new URL(`../../${path}`, import.meta.url);
@@ -312,12 +313,5 @@ export class Host extends EventTarget {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  openFile(accept) {
-    return new Promise((resolve) => {
-      const input = Object.assign(document.createElement('input'), { type: 'file', accept });
-      input.onchange = () => resolve(input.files[0] ?? null);
-      input.oncancel = () => resolve(null);
-      input.click();
-    });
-  }
+  openFile(accept) { return pickFile(accept); }
 }

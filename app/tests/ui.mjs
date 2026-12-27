@@ -123,6 +123,44 @@ test('un preset si salva, si esporta e si ritrova riaprendo', async () => {
   await page.keyboard.press('Escape');
 });
 
+test('un file con un nome già usato non sostituisce il preset di prima', async () => {
+  const text = (name, gain) => JSON.stringify({ format: 'guitamp-preset', version: 1, name, params: { 'amp.gain': gain } });
+  const open = async (content) => {
+    await page.click('.preset');
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('.presets-menu button:text-is("Open a file")')]);
+    // Un tipo MIME qui farebbe sparire i .tale dalla finestra su Linux.
+    assert.equal(await chooser.element().getAttribute('accept'), '.tale,.guitamp');
+    await chooser.setFiles({ name: 'amico.guitamp', mimeType: '', buffer: Buffer.from(content) });
+  };
+  await open(text('Amico', 2));
+  await until('primo file aperto', async () => await preset() === 'Amico');
+  await open(text('Amico', 8));
+  await until('secondo file con un numero', async () => await preset() === 'Amico 2' && await value('amp.gain') === 8);
+  await page.click('.arrow[aria-label="Previous preset"]');
+  await until('il primo c\'è ancora', async () => await preset() === 'Amico' && await value('amp.gain') === 2);
+});
+
+test('preset e suono illeggibili non fermano l\'app e non si perdono', async () => {
+  const future = JSON.stringify({ format: 'tale-preset', version: 99, name: 'Futuro' });
+  await page.waitForTimeout(600); // l'ultimo salvataggio della sessione
+  await page.evaluate((f) => {
+    const mine = JSON.parse(localStorage.getItem('guitamp.app.presets'));
+    localStorage.setItem('guitamp.app.presets', JSON.stringify([f, ...mine]));
+    localStorage.setItem('guitamp.app.session', JSON.stringify({ sound: f }));
+  }, future);
+  await page.reload();
+  await page.waitForSelector('.chain');
+  await until('riparte da Default', async () => await preset() === 'Default');
+  await page.click('.preset');
+  for (let left = 2; left > 0; left--) {
+    await page.click('.menu-remove >> nth=0');
+    await page.click('.menu-remove >> nth=0');
+    await until('preset eliminato', async () => await page.locator('.menu-remove').count() === left - 1);
+  }
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('guitamp.app.presets'))), [future]);
+});
+
 test('una IR propria si carica e si toglie', async () => {
   await page.click('.tile:has(b:text-is("Cab"))');
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('.cab:has-text("Load your own IR")')]);

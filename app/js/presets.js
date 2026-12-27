@@ -3,8 +3,11 @@ import { h, popAt, text } from './dom.js';
 import { t } from './i18n.js';
 import { myPresets } from './platform.js';
 
-/** factory e mine sono testi .tale: quelli di fabbrica e quelli dell'utente. */
-export function presetBox({ host, store, run, notice }, factory, mine) {
+/**
+ * factory e mine sono testi .tale: quelli di fabbrica e quelli dell'utente. unreadable sono quelli
+ * dell'utente che questa versione non sa leggere: non si mostrano, ma restano salvati.
+ */
+export function presetBox({ host, store, run, notice }, factory, mine, unreadable) {
   const presetName = h('span', { class: 'preset-name' });
   const presetNote = h('small');
   let current = -1; // posizione nell'elenco: prima quelli di fabbrica, poi i propri
@@ -23,7 +26,7 @@ export function presetBox({ host, store, run, notice }, factory, mine) {
   const stepPreset = (d) => selectPreset(current < 0 ? 0 : (current + d + list().length) % list().length);
 
   async function changeMine(next, select) {
-    await myPresets.save(next); // se lo spazio è finito l'errore arriva qui, prima di toccare l'elenco
+    await myPresets.save([...next, ...unreadable]); // se lo spazio è finito l'errore arriva qui, prima di toccare l'elenco
     mine = next;
     await host.setPresets(list());
     if (select >= 0) await host.call('selectPreset', select);
@@ -90,12 +93,23 @@ export function presetBox({ host, store, run, notice }, factory, mine) {
     };
     return b;
   }
+  /** Un preset aperto da un file non ne sostituisce mai uno proprio: se il nome c'è già prende un numero. */
+  function withFreeName(content) {
+    const name = nameOf(content);
+    const taken = (n) => mine.some((m) => m !== content && nameOf(m) === n);
+    if (!taken(name)) return content;
+    let n = 2;
+    while (taken(`${name} ${n}`)) n++;
+    return JSON.stringify({ ...JSON.parse(content), name: `${name} ${n}` });
+  }
   async function importPreset() {
-    const file = await host.openFile('.tale,.guitamp,application/json');
+    // Solo estensioni: con un tipo come application/json, su Linux la finestra nasconde i file .tale.
+    const file = await host.openFile('.tale,.guitamp');
     if (!file) return;
     menu.hidePopover();
-    const content = await file.text();
+    let content = await file.text();
     await host.presetValues(content); // se il file non va bene si ferma qui
+    content = withFreeName(content);
     await keepPreset(content);
     notice(t('Preset opened: {name}', { name: nameOf(content) }));
   }

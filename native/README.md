@@ -21,8 +21,9 @@ Then: connect the audio interface, turn INST on and Direct Monitor off, put on y
 ## If you already had GuitAmp
 
 TALE is the new name of GuitAmp. The first time it opens, it takes over your settings, presets and IRs, and
-`.guitamp` presets still open. On Linux the new package replaces the old one. On Windows and macOS, close
-GuitAmp before you open TALE, then remove it.
+`.guitamp` presets still open. On Linux the new package replaces the old one. On Windows and macOS, remove
+GuitAmp yourself. The old settings stay in the `GuitAmp` folder, next to the [`TALE`](#how-it-works) one: once
+everything is in place you can delete it.
 
 ## Install on Windows and macOS
 

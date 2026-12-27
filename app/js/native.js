@@ -2,6 +2,7 @@
 // programma (native/src/Bridge.cpp), e qui ci sono solo i messaggi per parlargli. Ha la stessa
 // forma di host.js e storage.js; l'elenco è in platform.js.
 import { BUILT_IN, DEMO, best } from './devices.js';
+import { pickFile } from './dom.js';
 import { t } from './i18n.js';
 
 // ---------- Messaggi ----------
@@ -189,12 +190,5 @@ export class Host extends EventTarget {
 
   // ---------- File ----------
   saveFile(name, text) { return native('saveFile', name, text, t('Save preset')); }
-  openFile(accept) {
-    return new Promise((resolve) => {
-      const input = Object.assign(document.createElement('input'), { type: 'file', accept });
-      input.onchange = () => resolve(input.files[0] ?? null);
-      input.oncancel = () => resolve(null);
-      input.click();
-    });
-  }
+  openFile(accept) { return pickFile(accept); }
 }
