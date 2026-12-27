@@ -11,7 +11,7 @@ export const AMP_KNOBS = [
   ['amp.gain', 'Gain'], ['amp.bass', 'Bass'], ['amp.middle', 'Middle'],
   ['amp.treble', 'Treble'], ['amp.presence', 'Presence'], ['amp.master', 'Master'],
 ];
-export const CABS = ['1x12 Eminence', '2x12 Celestion', '4x12 Mesa'];
+export const CABS = ['1x12', '2x12', '4x12'];
 export const USER_CAB = 3;
 
 // I testi segnati con later() si traducono; gli altri sono nomi, uguali in ogni lingua.
