@@ -49,7 +49,7 @@ Fuori dal progetto, per ora: plugin per DAW, pedale fisico, catalogo online, acc
 - [ ] MIDI provato con un controller vero
 - [ ] Latenza misurata con una scheda vera
 - [x] Ampli e casse definitivi
-- [ ] Preset di fabbrica: li sceglie Andre
+- [x] Preset di fabbrica: 16, quattro sono di Andre
 - [ ] Prima versione pubblica, con guida all'installazione e per chi vuole contribuire
 
 **È finita quando**, su ognuno dei tre sistemi, una persona che non conosce il progetto installa TALE
@@ -62,8 +62,6 @@ Tutto prima della versione pubblica.
 - Nome del pedale di pitch, per ora "Pitch Bend". "Whammy" è un marchio registrato; una proposta è
   "Sky Bend", da verificare.
 - Conferma del nome Slow Tide.
-- Se tenere i 13 preset attuali, e i nomi nuovi dati a quattro di loro: Pushed Vulcan, Tight Eclipse,
-  Tamed chainsaw, Wall of fuzz (in italiano Vulcan spinto, Eclipse stretto, Chainsaw domato, Muro di fuzz).
 - Conferma della [mappa MIDI](TECNICO.md#7-midi) di partenza.
 - Firma delle app su macOS e Windows, che può avere un costo.
 

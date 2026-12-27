@@ -193,9 +193,9 @@ Un file JSON con estensione `.tale`:
 {
   "format": "tale-preset",
   "version": 1,
-  "name": "Tight Eclipse",
+  "name": "Eclipse Rhythm 2",
   "author": "",
-  "params": { "amp.model": "eclipse", "amp.gain": 4.5, "green.on": true },
+  "params": { "amp.model": "eclipse", "amp.gain": 2.37, "green.on": true },
   "files": {}
 }
 ```
@@ -205,6 +205,8 @@ Un file JSON con estensione `.tale`:
 - Quelli sconosciuti si ignorano, ma si conservano salvando di nuovo.
 - Con una IR dell'utente, `files.ir` contiene solo nome e SHA-256: il file potrebbe non essere
   ridistribuibile. Se la IR non è sul computer suona la cassa dell'ampli, con un avviso.
+- I preset di fabbrica stanno in `presets/`, nell'ordine di `index.json`: Default, i puliti, i crunch, Eclipse,
+  i fuzz e la motosega. Il volume percepito è quasi lo stesso, così cambiando preset non ci sono salti.
 - I valori del preset vincono sul link, che agisce solo cambiando ampli a mano.
 
 ## 7. MIDI

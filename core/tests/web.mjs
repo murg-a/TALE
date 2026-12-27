@@ -53,7 +53,7 @@ const compare = (name, preset, params = {}) => {
 };
 
 for (const file of readdirSync(join(repo, 'presets')).filter((f) => f.endsWith('.tale')).sort()) compare(file, file);
-// Quello che nessun preset di fabbrica usa.
+// Quello che i preset di fabbrica non usano, o usano solo insieme ad altro.
 const DEFAULT = '00-default.tale';
 compare('Pitch Bend', DEFAULT, { 'bend.on': 1, 'bend.position': 70, 'bend.mix': 60 });
 compare('Drop Tune', DEFAULT, { 'drop.on': 1, 'drop.semitones': 5 });

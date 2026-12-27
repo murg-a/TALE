@@ -159,14 +159,14 @@ test('acceso suona, e spegnendo tutto resta com\'è', async () => {
   await page.waitForSelector('body[data-power="on"]');
   await until('esce del suono', () => page.evaluate(() => window.loudest > 0.01));
   await page.click('.arrow[aria-label="Next preset"]');
-  await until('preset cambiato da acceso', async () => await preset() === 'Crystal clean');
+  await until('preset cambiato da acceso', async () => await preset() === 'Clean Wave');
   await page.click('.tab:text-is("Tuner")');
   await page.waitForSelector('.tuner-view:not([hidden])');
   await page.click('.tab:text-is("Tuner")');
   await page.waitForSelector('.tuner-view', { state: 'hidden' });
   await page.click('.power');
   await page.waitForSelector('body[data-power="off"]');
-  assert.equal(await preset(), 'Crystal clean');
+  assert.equal(await preset(), 'Clean Wave');
   assert.equal(await value('amp.model'), 'lagoon');
 });
 
@@ -190,7 +190,7 @@ test('trascinando manopole e cursori il testo attorno non si seleziona', async (
 
 test('la lingua si cambia nelle opzioni, e il suono resta', async () => {
   await page.click('.arrow[aria-label="Next preset"]');
-  await until('un altro preset', async () => await preset() === 'Clean with delay');
+  await until('un altro preset', async () => await preset() === 'Clean Dawn');
   await page.focus('.dial[data-param="output.level"]');
   await page.keyboard.press('Home');
   await until('uscita al minimo', async () => await value('output.level') === -44);
@@ -202,12 +202,12 @@ test('la lingua si cambia nelle opzioni, e il suono resta', async () => {
   await change('Options', 'it');
   assert.equal(await page.getAttribute('html', 'lang'), 'it');
   assert.equal(await page.textContent('.power'), 'Accendi');
-  assert.equal(await preset(), 'Clean con delay');
+  assert.equal(await preset(), 'Clean Dawn');
   await until('ancora modificato', async () => await note() === 'modificato');
   assert.equal(await value('output.level'), -44);
   await change('Opzioni', 'en');
   assert.equal(await page.textContent('.power'), 'Turn on');
-  assert.equal(await preset(), 'Clean with delay');
+  assert.equal(await preset(), 'Clean Dawn');
 });
 
 test('nessun errore nella pagina', () => assert.deepEqual(errors, []));

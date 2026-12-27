@@ -1,0 +1,32 @@
+{
+  "format": "tale-preset",
+  "version": 1,
+  "name": "Vulcan Drive",
+  "author": "TALE",
+  "params": {
+    "gate.on": true,
+    "gate.threshold": -56,
+    "green.on": true,
+    "green.drive": 1.5,
+    "green.tone": 5.6,
+    "green.level": 7.5,
+    "amp.model": "vulcan",
+    "amp.gain": 5,
+    "amp.bass": 5.6,
+    "amp.middle": 5,
+    "amp.treble": 5.4,
+    "amp.presence": 5.5,
+    "amp.master": 4.7,
+    "cab.model": "celestion",
+    "cab.link": true,
+    "cab.dyn.on": true,
+    "cab.cond.on": true,
+    "cab.dyn.position": 2.5,
+    "cab.dyn.distance": 2,
+    "cab.cond.position": 3,
+    "cab.cond.distance": 6,
+    "cab.blend": 35,
+    "reverb.on": false
+  },
+  "files": {}
+}

@@ -1,0 +1,31 @@
+{
+  "format": "tale-preset",
+  "version": 1,
+  "name": "Swedish Saw",
+  "author": "TALE",
+  "params": {
+    "gate.on": true,
+    "gate.threshold": -52,
+    "chainsaw.on": true,
+    "chainsaw.low": 9,
+    "chainsaw.high": 9,
+    "chainsaw.dist": 8,
+    "chainsaw.tight": 2,
+    "chainsaw.level": 5,
+    "amp.model": "vulcan",
+    "amp.gain": 3,
+    "amp.bass": 5,
+    "amp.middle": 5.4,
+    "amp.treble": 5,
+    "amp.presence": 5,
+    "amp.master": 4.9,
+    "cab.model": "celestion",
+    "cab.link": true,
+    "cab.dyn.on": true,
+    "cab.cond.on": false,
+    "cab.dyn.position": 3,
+    "cab.dyn.distance": 2,
+    "reverb.on": false
+  },
+  "files": {}
+}
