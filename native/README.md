@@ -49,8 +49,8 @@ cmake -S native -B native/build && cmake --build native/build --parallel
 
 ### Releases
 
-Set the version in `CMakeLists.txt`, write `docs/uscite/<version>.md` (the first line is the title) and, once
-everything is in `main`, push the tag `v<version>`. GitHub builds and tests the packages, then publishes them.
+Set the version in `CMakeLists.txt` and write `docs/uscite/<version>.md` (the first line is the title). When both
+are in `main`, GitHub builds and tests the packages, then publishes them. A version is published only once.
 
 The packages of every other build are in the runs of
 [App](https://github.com/murg-a/TALE/actions/workflows/app.yml): you need a GitHub account, and they expire.
